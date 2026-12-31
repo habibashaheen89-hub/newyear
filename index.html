@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Our First New Year Together — 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{height:100dvh;overflow:hidden;background:radial-gradient(130% 90% at 50% 25%,#5a1638,#22081a 55%,#07030a);color:#ffeaf1;font-family:"Cormorant Garamond",Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#t{position:fixed;left:24px;right:24px;bottom:calc(150px + env(safe-area-inset-bottom));font:700 1.75rem/1.4 "Quicksand",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 12px #ff5c96aa;pointer-events:none}
+#t.in{animation:pop .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.85);filter:blur(8px)}}
+#h{position:fixed;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom));font-style:italic;font:600 1rem 'Quicksand',system-ui,sans-serif;color:#ffd1df;pointer-events:none}
+button{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));min-width:210px;white-space:nowrap;font:italic 1.35rem "Cormorant Garamond",Georgia,serif;color:#fff;border:0;border-radius:40px;padding:15px 30px;background:linear-gradient(120deg,#ff5c93,#b3124c);box-shadow:0 0 30px #ff4f8a88;touch-action:none}
+#card{position:fixed;left:18px;right:18px;top:5dvh;bottom:120px;max-width:450px;margin:auto;overflow:auto;padding:30px 24px;border-radius:28px;background:linear-gradient(#fff6f9,#ffdbe7);color:#5a0f2e;box-shadow:0 0 60px #ff5c9677;font:600 1.08rem/1.65 'Quicksand',system-ui,sans-serif;display:none}
+#card p{margin-bottom:15px;animation:pop 1.4s both}
+#k{position:fixed;left:0;right:0;top:22dvh;pointer-events:none;display:none}#k div{font-size:8rem;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both,beat 1.4s 1s infinite}#k p{font:700 2.2rem 'Quicksand',system-ui,sans-serif;text-shadow:0 0 18px #ff3d82;animation:pop 1s 1s both}@keyframes beat{50%{transform:scale(1.12)}}
+#k{top:0;bottom:110px;flex-direction:column;align-items:center;justify-content:center;gap:2dvh;padding:0 16px}#big{position:static;width:min(72vw,38dvh,320px);height:auto;aspect-ratio:4/3;animation:pop 1s both,beat 1.4s 1s infinite;filter:drop-shadow(0 0 24px #ff3d82)}#k small{font:600 1.2rem Quicksand,sans-serif}
+</style></head><body>
+<canvas id="c"></canvas><div id="t"></div><div id="h"></div><div id="card"></div><div id="k"><canvas id="big" width="400" height="300"></canvas><p>I love u dodyyy ♡</p><small>Happy New Year, Abdullah</small></div><button id="b">Start</button>
+<script>
+const TAPS=["I’m glad our paths crossed","You make me smile","My favorite unexpected beginning","I’m happy you’re here","You made my year more special"];
+const LETTER=["We may not have known each other for long, but I’m really glad this year brought you into my life.","There’s something beautiful about new beginnings, and somehow, you became one of my favorite ones.","I don’t know exactly what 2027 holds, but I hope it brings us more laughter, more late-night conversations, more little moments, and more reasons to smile.","Of all the things this year brought me, I’m especially glad it brought me you.","Happy New Year, handsome ♡","Here’s to more beautiful moments with you.","I love you, Abdullah ♡"];
+const $=i=>document.getElementById(i),c=$("c"),g=c.getContext("2d"),R=(a=1,b=0)=>b+Math.random()*(a-b),TAU=6.2832;
+const song=new Audio("song.mp3");song.loop=true;
+let W,H,mode=0,taps=0,hold=0,holding=false,P=[],since=0,last=0,timers=[];
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}size();addEventListener("resize",size);
+function path(x){x.beginPath();x.moveTo(0,28);x.bezierCurveTo(-46,-4,-24,-40,0,-16);x.bezierCurveTo(24,-40,46,-4,0,28)}
+const hearts=["#ff4f8b","#ff8fb4","#ffd1df","#ffd59a"].map(k=>{const s=document.createElement("canvas");s.width=s.height=96;const x=s.getContext("2d");x.translate(48,50);x.shadowColor=k;x.shadowBlur=16;x.fillStyle=k;path(x);x.fill();return s});
+function lips(cv){const x=cv.getContext("2d");x.setTransform(cv.width/200,0,0,cv.height/150,0,0);
+ const q=x.createLinearGradient(0,20,0,135);q.addColorStop(0,"#d9114f");q.addColorStop(.5,"#9e0736");q.addColorStop(1,"#e8336a");x.fillStyle=q;
+ x.beginPath();x.moveTo(8,70);x.bezierCurveTo(40,48,58,18,80,22);x.bezierCurveTo(92,24,95,36,101,36);x.bezierCurveTo(108,36,112,22,126,22);x.bezierCurveTo(146,24,164,54,193,68);x.bezierCurveTo(160,64,128,58,101,70);x.bezierCurveTo(72,58,42,66,8,70);x.fill();
+ x.beginPath();x.moveTo(10,76);x.bezierCurveTo(45,76,70,72,101,82);x.bezierCurveTo(132,72,160,70,190,74);x.bezierCurveTo(168,108,140,134,100,134);x.bezierCurveTo(60,134,30,108,10,76);x.fill();
+ x.globalCompositeOperation="destination-out";x.lineCap="round";
+ for(let i=0;i<150;i++){const a=R(190,10),b=R(132,24);x.strokeStyle=`rgba(0,0,0,${R(.65,.2)})`;x.lineWidth=R(1.8,.4);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+(a-100)*.04+R(3,-3),b+7,a+(a-100)*.09,b+R(17,7));x.stroke()}
+ x.globalCompositeOperation="source-over";return cv}
+let marks=[];const print=lips(Object.assign(document.createElement("canvas"),{width:200,height:150}));lips($("big"));
+const stars=Array.from({length:90},()=>[R(),R(),R(1.6,.4),R(TAU)]),floaty=Array.from({length:18},()=>[R(),R(),R(30,12),R(.0012,.0004),R(TAU),R(3)|0]);
+function heart(x,y,s,k,a,r=0){g.globalAlpha=Math.max(0,Math.min(1,a));g.save();g.translate(x,y);g.rotate(r);g.drawImage(hearts[k],-s,-s,s*2,s*2);g.restore()}
+function boom(x,y){const k=R(4)|0;for(let i=0;i<46;i++){const a=i/46*TAU,hx=16*Math.sin(a)**3,hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));P.push({x,y,vx:hx*.3,vy:hy*.3,l:1,s:11,k})}
+ for(let i=0;i<30;i++){const a=R(TAU),v=R(7,2);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:R(1,.5),s:R(7,3),k:R(4)|0})}}
+function say(s){const t=$("t");t.textContent=s;t.classList.remove("in");t.offsetWidth;t.classList.add("in")}
+function btn(s){const b=$("b");b.textContent=s;b.hidden=!s}
+const later=(f,s)=>timers.push(setTimeout(f,s*1000));
+function start(){$("k").style.display="none";song.play().catch(()=>{});timers.forEach(clearTimeout);timers=[];mode=1;taps=0;hold=0;P=[];$("card").style.display="none";btn("");say("Catch a little love");$("h").textContent="tap anywhere, 5 times"}
+function year(){mode=3;since=performance.now();P=[];holding=false;btn("");$("h").textContent="";say("");
+ later(()=>say("Our first New Year together"),2);later(()=>{btn("Open my letter ♡");$("h").textContent="you can still tap the sky"},4.5)}
+function letter(){mode=4;btn("");say("");$("h").textContent="";const k=$("card");k.textContent="";k.style.display="block";
+ LETTER.forEach((l,i)=>later(()=>{const p=document.createElement("p");p.textContent=l;k.append(p);k.scrollTo({top:1e5,behavior:"smooth"})},i*3));
+ later(()=>{btn("One last kiss");mode=5},LETTER.length*3)}
+function kiss(){mode=6;$("k").style.display="flex";marks=Array.from({length:34},(_,i)=>({x:R(),y:(i+R())/34,s:R(52,24),r:R(.6,-.6),d:performance.now()+i*130}));$("card").style.display="none";btn("");say("");for(let i=0;i<6;i++)later(()=>boom(i%2?W*.1:W*.9,R(H*.7,H*.1)),i*.5);later(()=>btn("Replay"),4)}
+c.addEventListener("pointerdown",e=>{if(!mode||mode==4||mode==5)return;boom(e.clientX,e.clientY);
+ if(mode==1){say(TAPS[taps]);taps++;$("h").textContent=taps<5?`${5-taps} more`:"";if(taps==5){mode=2;later(()=>{say("Now hold my heart");btn("Press and hold ♡")},2)}}});
+$("b").onpointerdown=()=>{if(mode==2)holding=true};
+addEventListener("pointerup",()=>holding=false);addEventListener("pointercancel",()=>holding=false);
+$("b").onclick=()=>{if(mode==0||$("b").textContent=="Replay")start();else if(mode==3)letter();else if(mode==5)kiss()};
+function draw(now){const k=Math.min((now-last)/16.7||1,3);last=now;g.globalAlpha=1;g.clearRect(0,0,W,H);
+ g.fillStyle="#fff";for(const[x,y,r,p]of stars){g.globalAlpha=.3+.3*Math.sin(now/700+p);g.beginPath();g.arc(x*W,y*H,r,0,TAU);g.fill()}
+ for(const f of floaty){f[1]-=f[3]*k;if(f[1]<-.05)f[1]=1.05;heart(f[0]*W+Math.sin(now/1100+f[4])*18,f[1]*H,f[2],f[5],.3,Math.sin(now/900+f[4])*.3)}
+ if(mode==2){hold=Math.max(0,Math.min(1,hold+(holding?.009:-.02)*k));const s=(Math.min(W,H)*.2)*(1+hold*.5+Math.sin(now/(260-hold*170))*.06);
+  heart(W/2,H*.34,s,0,.35+hold*.65);if(holding&&Math.random()<.4)P.push({x:R(W),y:H*.75,vx:0,vy:-R(5,3),l:.8,s:R(10,5),k:R(3)|0});
+  if(hold>=1){boom(W/2,H*.34);year()}}
+ if(mode>=3&&mode!=4&&mode!=5&&mode!=6){const t=(now-since)/1000,y=H*.3,fs=Math.min(W*.4,H*.24,230),e=1-Math.pow(1-Math.min(t/2.2,1),4);
+  g.save();g.globalAlpha=e;g.translate(W/2,y);const z=.7+.3*e+Math.sin(now/900)*.012;g.scale(z,z);g.font=`${fs}px "Great Vibes",cursive`;g.textAlign="center";g.textBaseline="middle";
+  const sh=(now/14)%(W*2)-W,q=g.createLinearGradient(sh-W,0,sh+W,0);["#ff7aa8","#fff2d6","#ff9fc0","#ffd59a","#ff7aa8"].forEach((v,i)=>q.addColorStop(i/4,v));
+  g.shadowColor="#ff3d82";g.shadowBlur=45;g.fillStyle=q;g.fillText("2027",0,0);g.shadowBlur=12;g.fillText("2027",0,0);g.restore();
+  for(let i=0;i<22;i++){const a=i/22*TAU+now/4200,rx=Math.min(W*.44,330)*(2-e),ry=fs*.68*(2-e);heart(W/2+Math.cos(a)*rx,y+Math.sin(a)*ry,9+4*Math.sin(now/300+i*2),i%4,e*.9,Math.sin(a)*.3)}}
+ if(mode==6)for(const m of marks){const a=Math.min(1,(now-m.d)/250);if(a<=0)continue;const z=m.s*(1.4-.4*a);g.save();g.globalAlpha=a*.75;g.translate(m.x*W,m.y*H);g.rotate(m.r);g.drawImage(print,-z,-z*.75,z*2,z*1.5);g.restore()}
+ for(const p of P){p.x+=p.vx*k;p.y+=p.vy*k;p.vx*=Math.pow(.95,k);p.vy=p.vy*Math.pow(.95,k)+.035*k;p.l-=.011*k;heart(p.x,p.y,p.s,p.k,p.l*1.6)}
+ P=P.filter(p=>p.l>0);requestAnimationFrame(draw)}
+requestAnimationFrame(draw);say("I made you something");
+</script></body></html>
